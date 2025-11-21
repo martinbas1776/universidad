@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción del reporte -->
+    <record id="action_report_facultad" model="ir.actions.report">
+        <!-- Nombre del informe que se verá en el botón Imprimir -->
+        <field name="name">Informe de la facultad</field>
+
+        <!-- Nombre técnico del modelo sobre el que se genera el informe -->
+        <field name="model">universidad.facultad</field>
+
+        <!-- Tipo de reporte: puede ser qweb-pdf o qweb-html -->
+        <field name="report_type">qweb-pdf</field>
+
+        <!-- Nombre técnico de la plantilla QWeb -->
+        <field name="report_name">universidad.report_facultad</field>
+
+        <!-- Enlace entre la acción y el modelo -->
+        <field name="binding_model_id" ref="universidad.model_universidad_facultad"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb del informe -->
+    <template id="report_facultad">
+        <!-- Llama a la estructura general de los reportes de Odoo -->
+        <t t-call="web.html_container">
+            <!-- Itera sobre los registros seleccionados -->
+            <t t-foreach="docs" t-as="facultad">
+                <!-- Inserta el diseño estándar con encabezado y pie -->
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Título del reporte -->
+                        <h2>Informe del facultad <t t-esc="facultad.nombre"/></h2>
+
+                        <!-- Ejemplo de tabla con datos -->
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="facultad.nombre"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Título del reporte -->
+                        <h2>Profesores en la facultad <t t-esc="facultad.nombre"/></h2>
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Facultad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <tr t-foreach="facultad.profesor_ids" t-as="profesor">
+                                        <td><t t-esc="profesor.nombre"/></td>
+                                        <td><t t-esc="profesor.facultad_id.nombre"/></td>
+                                    </tr>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

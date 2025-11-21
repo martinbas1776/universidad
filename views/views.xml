@@ -1,0 +1,129 @@
+<odoo>
+    <data>
+
+        <!-- Vistas para el modelo 'profesor' -->
+        <record id="view_profesor_list" model="ir.ui.view">
+            <field name="name">profesor.list</field>
+            <field name="model">universidad.profesor</field>
+            <field name="arch" type="xml">
+                <list string="profesores">
+                    <field name="nombre" />
+                    <field name="facultad_id" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_profesor_form" model="ir.ui.view">
+            <field name="name">profesor.form</field>
+            <field name="model">universidad.profesor</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!-- Botón para lanzar el reporte PDF -->
+                        <button name="%(action_report_profesor)d"
+                                string="Imprimir informe"
+                                type="action"
+                                class="oe_highlight"
+                                icon="fa-print"/>
+                    </header>
+                    <group>
+                        <field name="nombre" />
+                        <field name="facultad_id" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vistas para el modelo 'asignatura' -->
+        <record id="view_asignatura_list" model="ir.ui.view">
+            <field name="name">asignatura.list</field>
+            <field name="model">universidad.asignatura</field>
+            <field name="arch" type="xml">
+                <list string="asignaturas">
+                    <field name="nombre" />
+                    <field name="creditos" />
+                    <field name="profesor_id" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_asignatura_form" model="ir.ui.view">
+            <field name="name">asignatura.form</field>
+            <field name="model">universidad.asignatura</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!-- Botón para lanzar el reporte PDF -->
+                        <button name="%(action_report_asignatura)d"
+                                string="Imprimir informe"
+                                type="action"
+                                class="oe_highlight"
+                                icon="fa-print"/>
+                    </header>
+                    <group>
+                        <field name="nombre" />
+                        <field name="creditos" />
+                        <field name="profesor_id" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vistas para el modelo 'facultad' -->
+        <record id="view_facultad_list" model="ir.ui.view">
+            <field name="name">facultad.list</field>
+            <field name="model">universidad.facultad</field>
+            <field name="arch" type="xml">
+                <list string="facultades">
+                    <field name="nombre" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_facultad_form" model="ir.ui.view">
+            <field name="name">facultad.form</field>
+            <field name="model">universidad.facultad</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!-- Botón para lanzar el reporte PDF -->
+                        <button name="%(action_report_facultad)d"
+                                string="Imprimir informe"
+                                type="action"
+                                class="oe_highlight"
+                                icon="fa-print"/>
+                    </header>
+                    <group>
+                        <field name="nombre" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Acciones -->
+        <record id="action_profesor" model="ir.actions.act_window">
+            <field name="name">Profesores</field>
+            <field name="res_model">universidad.profesor</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_asignatura" model="ir.actions.act_window">
+            <field name="name">Asignaturas</field>
+            <field name="res_model">universidad.asignatura</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_facultad" model="ir.actions.act_window">
+            <field name="name">Facultades</field>
+            <field name="res_model">universidad.facultad</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menús -->
+        <menuitem id="universidad_menu_root" name="Universidad" sequence="1" />
+        <menuitem id="menu_profesor" name="Profesores" parent="universidad_menu_root" action="action_profesor" sequence="1" />
+        <menuitem id="menu_asignatura" name="Asignaturas" parent="universidad_menu_root" action="action_asignatura" sequence="2" />
+        <menuitem id="menu_facultad" name="Facultades" parent="universidad_menu_root" action="action_facultad" sequence="3" />
+
+    </data>
+</odoo>

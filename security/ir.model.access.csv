@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_profesor,universidad.profesor,model_universidad_profesor,base.group_user,1,1,1,1
+access_asignatura,universidad.asignatura,model_universidad_asignatura,base.group_user,1,1,1,1
+access_facultad,universidad.facultad,model_universidad_facultad,base.group_user,1,1,1,1
